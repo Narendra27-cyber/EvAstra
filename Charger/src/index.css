@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 19% 5%;
+    --foreground: 0 0% 88%;
+
+    --card: 201 24% 14%;
+    --card-foreground: 0 0% 88%;
+
+    --popover: 201 24% 14%;
+    --popover-foreground: 0 0% 88%;
+
+    --primary: 192 100% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 201 24% 14%;
+    --secondary-foreground: 0 0% 88%;
+
+    --muted: 201 24% 14%;
+    --muted-foreground: 0 0% 88%;
+
+    --accent: 157 90% 49%;
+    --accent-foreground: 210 19% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 88%;
+
+    --border: 201 24% 20%;
+    --input: 201 24% 20%;
+    --ring: 192 100% 42%;
+
+    --radius: 0.75rem;
+    
+    /* EV Charging specific colors */
+    --electric-primary: 192 100% 42%;
+    --electric-secondary: 180 100% 50%;
+    --electric-glow: 192 100% 52%;
+    --battery-green: 157 90% 49%;
+    --battery-yellow: 48 100% 50%;
+    --charging-blue: 180 100% 50%;
+    
+    /* Gradients */
+    --gradient-electric: linear-gradient(135deg, hsl(var(--electric-primary)), hsl(var(--electric-glow)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(220 13% 12%));
+    --gradient-feature: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.05));
+    --gradient-selected: linear-gradient(135deg, hsl(var(--electric-primary) / 0.2), hsl(var(--electric-glow) / 0.1));
+    --gradient-feature-1: linear-gradient(135deg, hsl(var(--primary) / 0.15), hsl(var(--electric-secondary) / 0.08));
+    --gradient-feature-2: linear-gradient(135deg, hsl(var(--secondary) / 0.15), hsl(var(--charging-blue) / 0.08));
+    --gradient-feature-3: linear-gradient(135deg, hsl(var(--electric-glow) / 0.15), hsl(var(--primary) / 0.08));
+    --gradient-feature-4: linear-gradient(135deg, hsl(var(--charging-blue) / 0.15), hsl(var(--secondary) / 0.08));
+    
+    /* Shadows */
+    --shadow-electric: 0 0 30px hsl(var(--electric-primary) / 0.3);
+    --shadow-card: 0 10px 25px hsl(220 13% 5% / 0.5);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --pulse-duration: 2s;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode colors */
+  :root {
+    /* Page backgrounds */
+    --background: 220 14% 98%; /* #f9fafb gray-50 */
+    --foreground: 220 13% 9%; /* #111827 gray-900 */
+    
+    /* Cards and sections */
+    --card: 0 0% 100%; /* #ffffff white */
+    --card-foreground: 220 13% 9%; /* #111827 gray-900 */
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 9%;
+    
+    /* Headers/footers */
+    --header-bg: 220 9% 89%; /* #e5e7eb gray-200 */
+    
+    /* Primary buttons (CTA) */
+    --primary: 142 76% 45%; /* #22c55e green-500 */
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary buttons */
+    --secondary: 217 91% 60%; /* #3b82f6 blue-500 */
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Text colors */
+    --text-primary: 220 13% 9%; /* #111827 gray-900 */
+    --text-secondary: 215 25% 27%; /* #374151 gray-700 */
+    
+    /* Muted elements */
+    --muted: 220 13% 91%;
+    --muted-foreground: 215 25% 27%; /* #374151 gray-700 */
+    
+    /* Accent colors */
+    --accent: 142 76% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Charging progress */
+    --charging-progress: 160 84% 54%; /* #34d399 emerald-400 */
+    
+    /* Danger/stop button */
+    --destructive: 0 84% 46%; /* #dc2626 red-600 */
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders and inputs */
+    --border: 220 13% 82%;
+    --input: 220 13% 82%;
+    --ring: 142 76% 45%;
+  }
+
+  .dark {
+    /* Page backgrounds */
+    --background: 210 19% 5%; /* #0B0C10 Dark Charcoal */
+    --foreground: 0 0% 88%; /* #E0E0E0 Light Gray */
+    
+    /* Cards and sections */
+    --card: 201 24% 14%; /* #1B262C Deep Navy */
+    --card-foreground: 0 0% 88%; /* #E0E0E0 Light Gray */
+    
+    /* Popover */
+    --popover: 201 24% 14%;
+    --popover-foreground: 0 0% 88%;
+    
+    /* Headers/footers */
+    --header-bg: 201 24% 14%; /* #1B262C Deep Navy */
+    
+    /* Primary buttons (CTA) */
+    --primary: 192 100% 42%; /* #00B4D8 Electric Blue */
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary buttons */
+    --secondary: 180 100% 50%; /* #00FFFF Bright Cyan */
+    --secondary-foreground: 210 19% 5%;
+    
+    /* Text colors */
+    --text-primary: 0 0% 100%; /* #FFFFFF White for headings */
+    --text-secondary: 0 0% 88%; /* #E0E0E0 Light Gray */
+    
+    /* Muted elements */
+    --muted: 201 24% 14%;
+    --muted-foreground: 0 0% 88%;
+    
+    /* Accent colors */
+    --accent: 157 90% 49%; /* #0EEA8C Neon Green */
+    --accent-foreground: 210 19% 5%;
+    
+    /* Charging progress */
+    --charging-progress: 157 90% 49%; /* #0EEA8C Neon Green */
+    
+    /* Danger/stop button */
+    --destructive: 0 84% 60%; /* #ef4444 red-500 */
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders and inputs */
+    --border: 201 24% 20%;
+    --input: 201 24% 20%;
+    --ring: 192 100% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  
+  /* Custom animations */
+  @keyframes electric-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 20px hsl(var(--electric-primary) / 0.4); }
+    50% { opacity: 0.8; box-shadow: 0 0 40px hsl(var(--electric-primary) / 0.6); }
+  }
+  
+  @keyframes charge-flow {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+  .electric-pulse {
+    animation: electric-pulse var(--pulse-duration) ease-in-out infinite;
+  }
+  
+  .charge-flow {
+    animation: charge-flow 2s linear infinite;
+  }
+}
